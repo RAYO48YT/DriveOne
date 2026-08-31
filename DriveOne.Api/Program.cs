@@ -44,13 +44,14 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
-// 2. Configurar CORS
+// 2. Configurar CORS (Permitir todo origen explícitamente para Vercel y móviles)
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowReactApp", policy =>
-        policy.AllowAnyOrigin()
+        policy.SetIsOriginAllowed(_ => true)
               .AllowAnyMethod()
-              .AllowAnyHeader());
+              .AllowAnyHeader()
+              .AllowCredentials());
 });
 
 // 3. Base de datos MySQL
@@ -83,10 +84,12 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
-// Se construye la aplicación UNA SOLA VEZ
 var app = builder.Build();
 
-// Habilitar Swagger tanto en Desarrollo como en Producción para probar en Render
+// CRÍTICO: CORS debe ser el PRIMER middleware en ejecutarse
+app.UseCors("AllowReactApp");
+
+// Habilitar Swagger tanto en Desarrollo como en Producción
 app.UseSwagger();
 app.UseSwaggerUI(c =>
 {
@@ -94,8 +97,6 @@ app.UseSwaggerUI(c =>
     c.RoutePrefix = "swagger";
 });
 
-// Habilitar Middleware de CORS y Autenticación
-app.UseCors("AllowReactApp");
 app.UseAuthentication();
 app.UseAuthorization();
 
