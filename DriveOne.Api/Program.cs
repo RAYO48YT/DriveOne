@@ -7,6 +7,13 @@ using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Configuración para evitar el crash de FileSystemWatcher / inotify en Render (Linux/Docker)
+builder.Configuration.Sources.Clear();
+builder.Configuration
+    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: false)
+    .AddJsonFile($"appsettings.{builder.Environment.EnvironmentName}.json", optional: true, reloadOnChange: false)
+    .AddEnvironmentVariables();
+
 // 1. Configurar Controladores y Swagger
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
@@ -79,13 +86,13 @@ builder.Services.AddAuthentication(options =>
 // Se construye la aplicación UNA SOLA VEZ
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
+// Habilitar Swagger tanto en Desarrollo como en Producción para probar en Render
+app.UseSwagger();
+app.UseSwaggerUI(c =>
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
-
-app.UseHttpsRedirection();
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "DriveOne API v1");
+    c.RoutePrefix = "swagger";
+});
 
 // Habilitar Middleware de CORS y Autenticación
 app.UseCors("AllowReactApp");
