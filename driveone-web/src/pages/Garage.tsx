@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import api from '../api/axios';
 import { 
-  Car, Wrench, ArrowLeftRight, LogOut, Plus, DollarSign, 
+  Car, Wrench, ArrowLeftRight, LogOut, Plus, 
   Gauge, Building2, Download, ShieldCheck, TrendingUp, Bell, CheckCircle, Copy,
-  Search, Edit2, Trash2, FileText, X, Fuel, AlertTriangle, Calendar, Sun, Moon, FileSpreadsheet, Check, Info, Database, Share2, Calculator, Sparkles, Activity, Cpu, Zap
+  Search, Edit2, Trash2, FileText, X, Fuel, AlertTriangle, Calendar, Sun, Moon, FileSpreadsheet, Check, Info, Database, Share2,  Activity, Cpu, Zap
 } from 'lucide-react';
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip } from 'recharts';
 
