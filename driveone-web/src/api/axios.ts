@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://localhost:5039/api'
+  baseURL: 'https://driveone-api.onrender.com/api'
 });
 
 api.interceptors.request.use((config) => {
