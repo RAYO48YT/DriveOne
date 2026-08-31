@@ -86,6 +86,13 @@ builder.Services.AddAuthentication(options =>
 
 var app = builder.Build();
 
+// AUTO-MIGRACIÓN: Crea las tablas faltantes en Aiven al arrancar la API
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    dbContext.Database.Migrate();
+}
+
 // CRÍTICO: CORS debe ser el PRIMER middleware en ejecutarse
 app.UseCors("AllowReactApp");
 
